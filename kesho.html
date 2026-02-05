@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise pour Ronica 💖</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    #intro {
+      font-size: 20px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 22px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 350px;
+      height: 150px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+      left: 20px;
+      top: 50px;
+      transition: transform 0.2s;
+      z-index: 2;
+    }
+
+    #no {
+      background: #ccc;
+      right: 20px;
+      top: 50px;
+      z-index: 2;
+    }
+
+    /* Confettis */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    #message {
+      font-size: 28px;
+      margin-top: 30px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="intro">
+    Ronica Monga, ma chérie, mon pain, le pain des pains, ma fesse gauche 😔<br>
+    C’est comment, frérot ? Tu m’as ignoré toute la journée aujourd’hui hein, azy, je sais où je vais t’attraper 🤲🏽.<br>
+    J’ai une question du coup…
+  </div>
+
+  <h1 id="question">
+    Est-ce que tu veux qu’on se fasse plein de bisous ?? 😔😔<br>
+    Histoire de se mélanger un peu l’ADN 😛<br>
+    Je sais que tu vas dire oui 😂🫱🏾‍🫲🏽
+  </h1>
+
+  <div class="buttons">
+    <button id="yes">OUI 💋</button>
+    <button id="no">NON 🙃</button>
+  </div>
+
+  <div id="message">💖 D’accord, on se voit demain à 12h histoire de se reproduire un peu 😜</div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const question = document.getElementById("question");
+    const intro = document.getElementById("intro");
+
+    let scale = 1;
+
+    // 🔊 Son simple (bip)
+    function playSound() {
+      const audio = new AudioContext();
+      const osc = audio.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(600, audio.currentTime);
+      osc.connect(audio.destination);
+      osc.start();
+      osc.stop(audio.currentTime + 0.1);
+    }
+
+    // Bouton NON qui fuit + OUI qui grandit
+    noBtn.addEventListener("mouseover", () => {
+      playSound();
+
+      const x = Math.random() * 220;
+      const y = Math.random() * 100;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      scale += 0.2;
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    // 🎉 Confettis
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+          `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration =
+          2 + Math.random() * 2 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    // Clic sur OUI
+    yesBtn.addEventListener("click", () => {
+      intro.style.display = "none";
+      question.style.display = "none";
+      document.querySelector(".buttons").style.display = "none";
+      message.style.display = "block";
+      launchConfetti();
+    });
+  </script>
+
+</body>
+</html>
